@@ -22,6 +22,16 @@ def char_count():
     return len(compose_line())
 
 
+def step_count():
+    """The judge asks for exactly three rescue steps."""
+    return len(STEPS)
+
+
+def numbered_steps():
+    """Return the steps with their ordinal labels intact."""
+    return [s for s in STEPS if s[:2] in ("1)", "2)", "3)")]
+
+
 def main():
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
